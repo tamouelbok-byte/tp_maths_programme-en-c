@@ -1,0 +1,82 @@
+﻿PROGRAMME EN LANGAGE C:
+
+
+
+
+
+
+ #include <stdio.h>
+
+
+// Fonction pour calculer le PGCD avec l'algorithme d'Euclide
+int pgcd(int a, int b) {
+    int temp;
+    while (b != 0) {
+        temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+
+// Algorithme d’Euclide étendu
+int euclide_etendu(int a, int b, int *x, int *y) {
+    if (b == 0) {
+        *x = 1;
+        *y = 0;
+        return a;
+    } else {
+        int x1, y1;
+        int d = euclide_etendu(b, a % b, &x1, &y1);
+        *x = y1;
+        *y = x1 - (a / b) * y1;
+        return d;
+    }
+}
+
+
+int main() {
+    int a, b, c;
+    int d, x0, y0, xp, yp;
+
+
+    printf("Entrer a : ");
+    scanf("%d", &a);
+    printf("Entrer b : ");
+    scanf("%d", &b);
+    printf("Entrer c : ");
+    scanf("%d", &c);
+
+
+    d = euclide_etendu(a, b, &x0, &y0);
+
+
+    printf("\nPGCD(%d, %d) = %d\n", a, b, d);
+
+
+    // Vérification de l'existence de solutions entières
+    if (c % d != 0) {
+        printf("
+Pas de solution entière (d ne divise pas c).\n");
+    } else {
+        printf(" Il existe des solutions entières.\n");
+
+
+        // Calcul d'une solution particulière
+        int k = c / d;
+        xp = x0 * k;
+        yp = y0 * k;
+
+
+        printf("Solution particulière : (x, y) = (%d, %d)\n", xp, yp);
+
+
+        // Affichage de la solution générale
+        printf("Solution générale : (x, y) = (%d + %d*k , %d - %d*k), k ∈ Z\n",
+               xp, b / d, yp, a / d);
+    }
+
+
+    return 0;
+}
